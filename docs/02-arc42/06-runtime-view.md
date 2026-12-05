@@ -1,6 +1,6 @@
 # 6. Runtime view
 
-Four scenarios show how the code runs. The first three are in Foodio. The fourth is the LogIn form, which shows what happens today.
+Four scenarios show how the code runs. The first three are in Foodio. The fourth is the LogIn form, which shows what happens today. The participant names match [C4 Level 2](../03-c4-model/02-container.md) and [Level 3](../03-c4-model/03-component.md).
 
 ## Scenario 1: add an item to the cart
 
@@ -9,9 +9,9 @@ A visitor adds a menu item with a chosen quantity. The code is in `Restaurant We
 ```mermaid
 sequenceDiagram
   participant V as Visitor
-  participant FC as FoodCard
-  participant QM as QuantityModal
-  participant CC as CartContext
+  participant FC as Food Card
+  participant QM as Quantity Modal
+  participant CC as Cart Provider
   participant NB as Navbar
 
   V->>FC: Click Add to Cart button
@@ -32,8 +32,8 @@ The cart dialog is in `Restaurant Website/foodio/components/CartModal.tsx`. Conf
 sequenceDiagram
   participant V as Visitor
   participant NB as Navbar
-  participant CM as CartModal
-  participant CC as CartContext
+  participant CM as Cart Modal
+  participant CC as Cart Provider
 
   V->>NB: Click cart icon
   NB->>CM: isOpen true
@@ -50,9 +50,9 @@ The admin orders page is `Restaurant Website/foodio/app/admin/orders/page.tsx`. 
 ```mermaid
 sequenceDiagram
   participant A as Admin
-  participant SD as StatusDropdown
-  participant OT as OrdersTable
-  participant P as Orders page state
+  participant SD as Status Dropdown
+  participant OT as Orders Table
+  participant P as Admin Pages
 
   A->>SD: Choose a new status
   SD->>OT: onChange with status
@@ -61,21 +61,23 @@ sequenceDiagram
   P-->>OT: Table re-renders with new status
 ```
 
-No access check runs before this. See [risks](11-risks-and-technical-debt.md), item R1.
+No access check runs before this. The admin layout (`Restaurant Website/foodio/app/admin/layout.tsx`) renders for anyone who knows the URL. See [risks](11-risks-and-technical-debt.md), R1.
 
 ## Scenario 4: submit the LogIn form (current behaviour)
 
-The form in `LogIn Page/index.html` has two required fields and a submit button. It has no `method`, no `action` and no script. The HTML default is a GET request to the same page, so the browser reloads `index.html` with the field values in the URL (inferred from standard HTML form behaviour). The LogIn server is never called. This is a known gap and a security risk (see R2).
+The form in `LogIn Page/index.html` has two required fields and a submit button. It has no `method`, no `action` and no script. The HTML default is a GET request to the same page, so the browser reloads `index.html` with the field values in the URL (inferred from standard HTML form behaviour). The LogIn Server is never called. This is a known gap and a security risk (see R2).
 
 ```mermaid
 sequenceDiagram
   participant V as Visitor
   participant F as Login form in index.html
   participant B as Browser
-  participant S as LogIn server port 3001
+  participant S as LogIn Server port 3001
 
   V->>F: Fill username and password, click Login
   F->>B: Submit with default GET to same page
   B-->>V: Page reloads with values in the URL
   Note over S: No request reaches this server
 ```
+
+**Evidence:** `Restaurant Website/foodio/components/FoodCard.tsx`, `Restaurant Website/foodio/components/QuantityModal.tsx`, `Restaurant Website/foodio/components/CartContext.tsx`, `Restaurant Website/foodio/components/CartModal.tsx`, `Restaurant Website/foodio/app/admin/orders/page.tsx`, `Restaurant Website/foodio/components/admin/StatusDropdown.tsx`, `LogIn Page/index.html`.

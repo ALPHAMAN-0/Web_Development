@@ -1,40 +1,39 @@
-# Web_Development documentation
+# Web_Development: documentation
 
-This folder documents the repository as a collection of three small, independent web projects:
+Web_Development is a learning repository with four small web projects: a login page with a small Express server, the Foodio restaurant site built with Next.js (App Router), TypeScript and Tailwind CSS, and a small Express server for a VPS deployment exercise. It is not a product, and it holds sample data only.
 
-| Project | Folder | What it is |
-|---------|--------|------------|
-| LogIn Page | `LogIn Page` | Static login form with a small Express server |
-| Foodio | `Restaurant Website/foodio` | Restaurant site built with Next.js (App Router), TypeScript and Tailwind CSS |
-| VPS Production Server | `VPS Production/Server` | Small Express server for a VPS deployment exercise |
+## The five pillars
 
-The repository is a learning collection. Each project has its own `package.json`. Read the [top-level README](../README.md) for the learning plan and run commands.
+| # | Pillar | What it answers | Start here |
+|---|--------|-----------------|------------|
+| 1 | Docs as Code | How these docs are written, reviewed and kept current | [01-docs-as-code](01-docs-as-code/README.md) |
+| 2 | arc42 | The whole architecture, in 12 standard sections | [02-arc42](02-arc42/README.md) |
+| 3 | C4 model | Architecture diagrams: context, containers, components, code, deployment | [03-c4-model](03-c4-model/README.md) |
+| 4 | ADR (MADR) | Why each significant technical decision was made | [04-adr](04-adr/README.md) |
+| 5 | RTM | Requirement, design, code and test, and the gaps | [05-rtm](05-rtm/README.md) |
 
-## What each folder holds
+## Where to start
 
-| Folder | Contents |
-|--------|----------|
-| [architecture/](architecture/README.md) | arc42 architecture documentation, one file per section (12 sections) |
-| [adr/](adr/README.md) | Architecture Decision Records, with an index and a blank template |
-| [requirements/](requirements/traceability-matrix.md) | Requirements traceability matrix (requirements to design, code and tests) |
+| You are | Read |
+|---------|------|
+| New to the repository | [arc42 section 1](02-arc42/01-introduction-and-goals.md), then [C4 Level 1](03-c4-model/01-system-context.md) and [Level 2](03-c4-model/02-container.md) |
+| About to change the code | [Docs as Code guide](01-docs-as-code/README.md) and [ADR index](04-adr/README.md) |
+| Reviewing or testing | [Traceability matrix](05-rtm/README.md) |
+| Running a project | [arc42 section 7, Deployment view](02-arc42/07-deployment-view.md) |
 
-## Existing notes outside this folder
+## Notes outside this folder
 
-The repository root already has notes from an earlier pass. They are left unchanged here:
+The repository root already has notes from an earlier pass. They are not in `docs/` and are left unchanged here:
 
-- [../README.md](../README.md) - project overview and run commands
-- [../ARCHITECTURE.md](../ARCHITECTURE.md) - short architecture note with a directory map
-- [../CLAUDE.md](../CLAUDE.md) - build and run commands and rules for tools
-- [../Restaurant Website/CLAUDE.md](../Restaurant Website/CLAUDE.md) - Foodio project notes (some parts are out of date, see [risks](architecture/11-risks-and-technical-debt.md))
+- [../README.md](../README.md): project overview and run commands
+- [../ARCHITECTURE.md](../ARCHITECTURE.md): short architecture note with a directory map
+- [../CLAUDE.md](../CLAUDE.md): build and run commands and rules for tools
+- [../Restaurant Website/CLAUDE.md](../Restaurant Website/CLAUDE.md): Foodio project notes (some parts are out of date, see [arc42 section 11](02-arc42/11-risks-and-technical-debt.md), R10)
 
 Where the arc42 files and these notes disagree, the code is the source of truth.
 
-## Docs as code
+## Status
 
-These rules apply to this repository:
-
-1. Docs live in the repository next to the code, as Markdown files with Mermaid diagrams.
-2. Change the docs in the same pull request as the code they describe.
-3. A new architectural decision gets a new ADR in [adr/](adr/README.md). Never rewrite an accepted ADR. Supersede it with a new one and mark the old one as superseded.
-4. Every new requirement gets a row in the [traceability matrix](requirements/traceability-matrix.md).
-5. Do not put secrets, real credentials or personal data in the docs. Name environment variables, but never their values.
+| Generated | Commit | Scope |
+|-----------|--------|-------|
+| 2026-12-06 | `df7f473` | Whole repository. Migrated from the 2026-12-05 layout (architecture, adr and requirements folders) to the five pillars. Facts re-checked against the code at this commit |
